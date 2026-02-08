@@ -118,19 +118,19 @@ Mengekspos engine Scentra melalui API yang bersih dan konsisten.
 
 ## 1.1 Backend Core Setup
 
-* [ ] Initialize Go + Fiber project
-* [ ] Environment configuration
-* [ ] Structured logging
-* [ ] Health check endpoint (`GET /health`)
+* [x] Initialize Go + Fiber project
+* [x] Environment configuration
+* [x] Structured logging
+* [x] Health check endpoint (`GET /health`)
 
 ---
 
 ## 1.2 Exploration API
 
-* [ ] `POST /exploration/start`
-* [ ] `POST /exploration/step`
-* [ ] Session-based preference handling
-* [ ] Temporary in-memory state
+* [x] `POST /exploration/start`
+* [x] `POST /exploration/step`
+* [x] Session-based preference handling
+* [x] Temporary in-memory state
 
 ---
 
@@ -151,11 +151,12 @@ Mengekspos engine Scentra melalui API yang bersih dan konsisten.
 
 ---
 
-## 1.5 Persistence (Post-MVP)
+## 1.5 Persistence
 
 * [ ] UserPreferenceProfile storage
 * [ ] Perfume dataset persistence
-* [ ] Optional JWT auth
+* [ ] JWT auth
+* [ ] JWT auth middleware
 
 ---
 
