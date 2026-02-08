@@ -1,4 +1,7 @@
-package engine
+// Package perfume contains perfume-related entities and profiles.
+package perfume
+
+import "github.com/scentra/scentra-server/internal/domain"
 
 // NoteLevel represents the position of a note in the fragrance pyramid.
 type NoteLevel string
@@ -17,11 +20,11 @@ type Note struct {
 	Description string    `json:"description,omitempty"`
 }
 
-// PerfumeAromaProfile represents the aroma characteristics of a perfume.
+// AromaProfile represents the aroma characteristics of a perfume.
 // This is used for similarity matching against user preferences.
-type PerfumeAromaProfile struct {
+type AromaProfile struct {
 	// DimensionScores contains the 5 aroma dimension values.
-	// Keys should be one of DimWarmCool, DimSweetDry, etc.
+	// Keys should be one of domain.DimWarmCool, domain.DimSweetDry, etc.
 	// Values are in the range [-1, +1].
 	DimensionScores map[string]float64 `json:"dimension_scores"`
 
@@ -34,9 +37,9 @@ type PerfumeAromaProfile struct {
 	DominantNotes map[NoteLevel][]Note `json:"dominant_notes"`
 }
 
-// NewPerfumeAromaProfile creates an empty aroma profile with initialized maps.
-func NewPerfumeAromaProfile() PerfumeAromaProfile {
-	return PerfumeAromaProfile{
+// NewAromaProfile creates an empty aroma profile with initialized maps.
+func NewAromaProfile() AromaProfile {
+	return AromaProfile{
 		DimensionScores: make(map[string]float64),
 		FamilyWeights:   make(map[string]float64),
 		DominantNotes:   make(map[NoteLevel][]Note),
@@ -44,7 +47,7 @@ func NewPerfumeAromaProfile() PerfumeAromaProfile {
 }
 
 // GetDimensionScore retrieves a dimension score, returning 0.0 if not set.
-func (p *PerfumeAromaProfile) GetDimensionScore(dimension string) float64 {
+func (p *AromaProfile) GetDimensionScore(dimension string) float64 {
 	if v, ok := p.DimensionScores[dimension]; ok {
 		return v
 	}
@@ -52,25 +55,25 @@ func (p *PerfumeAromaProfile) GetDimensionScore(dimension string) float64 {
 }
 
 // SetDimensionScore sets a dimension score, clamping to valid range.
-func (p *PerfumeAromaProfile) SetDimensionScore(dimension string, value float64) error {
-	if !IsValidDimension(dimension) {
-		return ErrInvalidDimension
+func (p *AromaProfile) SetDimensionScore(dimension string, value float64) error {
+	if !domain.IsValidDimension(dimension) {
+		return domain.ErrInvalidDimension
 	}
-	p.DimensionScores[dimension] = Clamp(value)
+	p.DimensionScores[dimension] = domain.Clamp(value)
 	return nil
 }
 
 // SetAllDimensions sets all 5 dimension scores at once.
-func (p *PerfumeAromaProfile) SetAllDimensions(warmCool, sweetDry, freshSpicy, lightDense, softSharp float64) {
-	p.DimensionScores[DimWarmCool] = Clamp(warmCool)
-	p.DimensionScores[DimSweetDry] = Clamp(sweetDry)
-	p.DimensionScores[DimFreshSpicy] = Clamp(freshSpicy)
-	p.DimensionScores[DimLightDense] = Clamp(lightDense)
-	p.DimensionScores[DimSoftSharp] = Clamp(softSharp)
+func (p *AromaProfile) SetAllDimensions(warmCool, sweetDry, freshSpicy, lightDense, softSharp float64) {
+	p.DimensionScores[domain.DimWarmCool] = domain.Clamp(warmCool)
+	p.DimensionScores[domain.DimSweetDry] = domain.Clamp(sweetDry)
+	p.DimensionScores[domain.DimFreshSpicy] = domain.Clamp(freshSpicy)
+	p.DimensionScores[domain.DimLightDense] = domain.Clamp(lightDense)
+	p.DimensionScores[domain.DimSoftSharp] = domain.Clamp(softSharp)
 }
 
 // GetFamilyWeight retrieves an aroma family weight, returning 0.0 if not set.
-func (p *PerfumeAromaProfile) GetFamilyWeight(family string) float64 {
+func (p *AromaProfile) GetFamilyWeight(family string) float64 {
 	if w, ok := p.FamilyWeights[family]; ok {
 		return w
 	}
@@ -78,8 +81,7 @@ func (p *PerfumeAromaProfile) GetFamilyWeight(family string) float64 {
 }
 
 // SetFamilyWeight sets the weight for an aroma family.
-func (p *PerfumeAromaProfile) SetFamilyWeight(family string, weight float64) {
-	// Clamp family weight to [0, 1]
+func (p *AromaProfile) SetFamilyWeight(family string, weight float64) {
 	if weight < 0 {
 		weight = 0
 	}
@@ -90,7 +92,7 @@ func (p *PerfumeAromaProfile) SetFamilyWeight(family string, weight float64) {
 }
 
 // AddNote adds a note to the appropriate pyramid level.
-func (p *PerfumeAromaProfile) AddNote(note Note) {
+func (p *AromaProfile) AddNote(note Note) {
 	if p.DominantNotes == nil {
 		p.DominantNotes = make(map[NoteLevel][]Note)
 	}
@@ -98,7 +100,7 @@ func (p *PerfumeAromaProfile) AddNote(note Note) {
 }
 
 // GetNotes retrieves all notes for a specific pyramid level.
-func (p *PerfumeAromaProfile) GetNotes(level NoteLevel) []Note {
+func (p *AromaProfile) GetNotes(level NoteLevel) []Note {
 	if notes, ok := p.DominantNotes[level]; ok {
 		return notes
 	}
@@ -106,22 +108,11 @@ func (p *PerfumeAromaProfile) GetNotes(level NoteLevel) []Note {
 }
 
 // IsComplete checks if all 5 aroma dimensions are set.
-func (p *PerfumeAromaProfile) IsComplete() bool {
-	for _, dim := range AllDimensions {
+func (p *AromaProfile) IsComplete() bool {
+	for _, dim := range domain.AllDimensions {
 		if _, ok := p.DimensionScores[dim]; !ok {
 			return false
 		}
 	}
 	return true
-}
-
-// ToPreferenceVector converts this profile to a PreferenceVector for comparison.
-func (p *PerfumeAromaProfile) ToPreferenceVector() PreferenceVector {
-	return PreferenceVector{
-		WarmCool:   p.GetDimensionScore(DimWarmCool),
-		SweetDry:   p.GetDimensionScore(DimSweetDry),
-		FreshSpicy: p.GetDimensionScore(DimFreshSpicy),
-		LightDense: p.GetDimensionScore(DimLightDense),
-		SoftSharp:  p.GetDimensionScore(DimSoftSharp),
-	}
 }

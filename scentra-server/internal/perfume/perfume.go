@@ -1,4 +1,4 @@
-package engine
+package perfume
 
 // Perfume represents a complete perfume entity with aroma and performance profiles.
 type Perfume struct {
@@ -6,23 +6,23 @@ type Perfume struct {
 	ID          string `json:"id"`
 	Name        string `json:"name"`
 	Brand       string `json:"brand"`
-	ReleaseYear *int   `json:"release_year,omitempty"` // optional
+	ReleaseYear *int   `json:"release_year,omitempty"`
 
 	// Aroma characteristics (used for similarity matching)
-	AromaProfile PerfumeAromaProfile `json:"aroma_profile"`
+	AromaProfile AromaProfile `json:"aroma_profile"`
 
-	// Performance characteristics (NOT used for scoring, per Preference Logic v1.1)
-	SPLProfile PerfumeSPLProfile `json:"spl_profile"`
+	// Performance characteristics (NOT used for scoring)
+	SPLProfile SPLProfile `json:"spl_profile"`
 }
 
-// NewPerfume creates a new perfume with initialized profiles.
-func NewPerfume(id, name, brand string) *Perfume {
+// New creates a new perfume with initialized profiles.
+func New(id, name, brand string) *Perfume {
 	return &Perfume{
 		ID:           id,
 		Name:         name,
 		Brand:        brand,
-		AromaProfile: NewPerfumeAromaProfile(),
-		SPLProfile:   PerfumeSPLProfile{Sillage: 3, Projection: 3, Longevity: 3}, // default moderate
+		AromaProfile: NewAromaProfile(),
+		SPLProfile:   SPLProfile{Sillage: 3, Projection: 3, Longevity: 3},
 	}
 }
 
@@ -51,7 +51,7 @@ func (p *Perfume) GetAromaFamilies() []string {
 	for family := range p.AromaProfile.FamilyWeights {
 		families = append(families, family)
 	}
-	// Simple bubble sort by weight (for small maps, this is fine)
+	// Sort by weight descending
 	for i := 0; i < len(families)-1; i++ {
 		for j := i + 1; j < len(families); j++ {
 			if p.AromaProfile.FamilyWeights[families[i]] < p.AromaProfile.FamilyWeights[families[j]] {

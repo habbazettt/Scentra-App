@@ -92,20 +92,20 @@ Mengimplementasikan seluruh logika preferensi dan scoring secara terisolasi, det
 
 ## 0.2 Preference Update Logic
 
-* [ ] Implement exploration update rules
-* [ ] Implement saturation guard
-* [ ] Implement confidence calculation
-* [ ] Unit test preference evolution
+* [x] Implement exploration update rules
+* [x] Implement saturation guard
+* [x] Implement confidence calculation
+* [x] Unit test preference evolution
 
 ---
 
 ## 0.3 Matching & Ranking Logic
 
-* [ ] Implement Manhattan distance similarity
-* [ ] Implement aroma family adjustment
-* [ ] Enforce SPL exclusion from scoring
-* [ ] Implement ranking & tie-breaking rules
-* [ ] Unit test deterministic output
+* [x] Implement Manhattan distance similarity
+* [x] Implement aroma family adjustment
+* [x] Enforce SPL exclusion from scoring
+* [x] Implement ranking & tie-breaking rules
+* [x] Unit test deterministic output
 
 ---
 

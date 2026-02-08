@@ -1,4 +1,6 @@
-package engine
+// Package domain contains core aroma dimension constants and utilities.
+// This is the foundation package with no dependencies on other engine packages.
+package domain
 
 // Aroma dimension constants (locked V1).
 // These represent the 5 perceptual axes used for preference modeling.
