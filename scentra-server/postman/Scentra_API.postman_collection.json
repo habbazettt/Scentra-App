@@ -1,0 +1,397 @@
+{
+    "info": {
+        "_postman_id": "scentra-api-collection",
+        "name": "Scentra API",
+        "description": "API endpoints for Scentra - Perfume Preference & Recommendation System",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000",
+            "type": "string"
+        },
+        {
+            "key": "sessionId",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Health Check",
+            "item": [
+                {
+                    "name": "Health Check",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/health",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "health"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Exploration",
+            "item": [
+                {
+                    "name": "Start Exploration",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "pm.collectionVariables.set('sessionId', jsonData.session_id);",
+                                    "",
+                                    "pm.test('Status code is 201', function () {",
+                                    "    pm.response.to.have.status(201);",
+                                    "});",
+                                    "",
+                                    "pm.test('Session ID is returned', function () {",
+                                    "    pm.expect(jsonData.session_id).to.be.a('string');",
+                                    "});",
+                                    "",
+                                    "pm.test('Dimensions are returned', function () {",
+                                    "    pm.expect(jsonData.dimensions).to.be.an('array');",
+                                    "    pm.expect(jsonData.dimensions.length).to.equal(5);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"max_steps\": 6\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/exploration/start",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "exploration",
+                                "start"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Exploration Step - Warm",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "",
+                                    "pm.test('Status code is 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Preferences are updated', function () {",
+                                    "    pm.expect(jsonData.preferences.warm_cool).to.be.above(0);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"session_id\": \"{{sessionId}}\",\n    \"dimension\": \"warm_cool\",\n    \"direction\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/exploration/step",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "exploration",
+                                "step"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Exploration Step - Sweet",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"session_id\": \"{{sessionId}}\",\n    \"dimension\": \"sweet_dry\",\n    \"direction\": -1\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/exploration/step",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "exploration",
+                                "step"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Exploration Step - Fresh",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"session_id\": \"{{sessionId}}\",\n    \"dimension\": \"fresh_spicy\",\n    \"direction\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/exploration/step",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "exploration",
+                                "step"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Exploration Step - Light",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"session_id\": \"{{sessionId}}\",\n    \"dimension\": \"light_dense\",\n    \"direction\": -1\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/exploration/step",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "exploration",
+                                "step"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Exploration Step - Soft",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"session_id\": \"{{sessionId}}\",\n    \"dimension\": \"soft_sharp\",\n    \"direction\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/exploration/step",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "exploration",
+                                "step"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Recommendations",
+            "item": [
+                {
+                    "name": "Get Recommendations (Top 3)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "",
+                                    "pm.test('Status code is 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Recommendations returned', function () {",
+                                    "    pm.expect(jsonData.recommendations).to.be.an('array');",
+                                    "    pm.expect(jsonData.recommendations.length).to.be.at.most(3);",
+                                    "});",
+                                    "",
+                                    "pm.test('Aroma explanation attached', function () {",
+                                    "    var rec = jsonData.recommendations[0];",
+                                    "    pm.expect(rec.aroma_explanation).to.have.property('primary_match');",
+                                    "    pm.expect(rec.aroma_explanation).to.have.property('match_description');",
+                                    "    pm.expect(rec.aroma_explanation).to.have.property('dimension_distances');",
+                                    "});",
+                                    "",
+                                    "pm.test('SPL context attached', function () {",
+                                    "    var rec = jsonData.recommendations[0];",
+                                    "    pm.expect(rec.spl_context).to.have.property('sillage');",
+                                    "    pm.expect(rec.spl_context).to.have.property('sillage_label');",
+                                    "    pm.expect(rec.spl_context).to.have.property('warnings');",
+                                    "});",
+                                    "",
+                                    "pm.test('Total perfumes count', function () {",
+                                    "    pm.expect(jsonData.total_perfumes).to.be.above(100);",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/recommendations?session_id={{sessionId}}&top_n=3",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "recommendations"
+                            ],
+                            "query": [
+                                {
+                                    "key": "session_id",
+                                    "value": "{{sessionId}}"
+                                },
+                                {
+                                    "key": "top_n",
+                                    "value": "3"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Recommendations (Top 5)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/recommendations?session_id={{sessionId}}&top_n=5",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "recommendations"
+                            ],
+                            "query": [
+                                {
+                                    "key": "session_id",
+                                    "value": "{{sessionId}}"
+                                },
+                                {
+                                    "key": "top_n",
+                                    "value": "5"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Recommendations (Top 10)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/recommendations?session_id={{sessionId}}&top_n=10",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "recommendations"
+                            ],
+                            "query": [
+                                {
+                                    "key": "session_id",
+                                    "value": "{{sessionId}}"
+                                },
+                                {
+                                    "key": "top_n",
+                                    "value": "10"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ]
+}

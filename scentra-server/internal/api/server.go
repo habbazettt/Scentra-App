@@ -7,6 +7,7 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/gofiber/fiber/v2/middleware/recover"
 	"github.com/scentra/scentra-server/internal/config"
+	"github.com/scentra/scentra-server/internal/repository"
 	"github.com/scentra/scentra-server/internal/session"
 )
 
@@ -15,6 +16,7 @@ type Server struct {
 	App          *fiber.App
 	Config       *config.Config
 	SessionStore *session.Store
+	PerfumeRepo  *repository.PerfumeRepository
 }
 
 // NewServer creates a new API server with middleware.
@@ -47,6 +49,7 @@ func NewServer(cfg *config.Config) *Server {
 		App:          app,
 		Config:       cfg,
 		SessionStore: session.DefaultStore(),
+		PerfumeRepo:  repository.NewPerfumeRepository(),
 	}
 }
 
@@ -62,6 +65,9 @@ func (s *Server) SetupRoutes() {
 	exploration := v1.Group("/exploration")
 	exploration.Post("/start", s.handleStartExploration)
 	exploration.Post("/step", s.handleExplorationStep)
+
+	// Recommendation endpoint
+	v1.Get("/recommendations", s.handleGetRecommendations)
 }
 
 // Start runs the server on the configured port.

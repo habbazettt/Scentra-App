@@ -136,10 +136,10 @@ Mengekspos engine Scentra melalui API yang bersih dan konsisten.
 
 ## 1.3 Recommendation API
 
-* [ ] `GET /recommendations`
-* [ ] Attach aroma explanation
-* [ ] Attach SPL context & warnings
-* [ ] Deterministic response validation
+* [x] `GET /recommendations`
+* [x] Attach aroma explanation
+* [x] Attach SPL context & warnings
+* [x] Deterministic response validation
 
 ---
 
@@ -155,8 +155,6 @@ Mengekspos engine Scentra melalui API yang bersih dan konsisten.
 
 * [ ] UserPreferenceProfile storage
 * [ ] Perfume dataset persistence
-* [ ] JWT auth
-* [ ] JWT auth middleware
 
 ---
 
