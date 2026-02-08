@@ -392,6 +392,95 @@
                     "response": []
                 }
             ]
+        },
+        {
+            "name": "Comparison",
+            "item": [
+                {
+                    "name": "Compare Two Perfumes",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "",
+                                    "pm.test('Status code is 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});",
+                                    "",
+                                    "pm.test('Aroma comparison attached', function () {",
+                                    "    pm.expect(jsonData.aroma_comparison).to.have.property('dimensions');",
+                                    "    pm.expect(jsonData.aroma_comparison).to.have.property('overall_similarity');",
+                                    "    pm.expect(jsonData.aroma_comparison).to.have.property('similarity_label');",
+                                    "});",
+                                    "",
+                                    "pm.test('SPL comparison attached', function () {",
+                                    "    pm.expect(jsonData.spl_comparison).to.have.property('dimensions');",
+                                    "    pm.expect(jsonData.spl_comparison).to.have.property('verdict');",
+                                    "});"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/compare?perfume_a=hmns-orgsm&perfume_b=jayrosse-noah",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "compare"
+                            ],
+                            "query": [
+                                {
+                                    "key": "perfume_a",
+                                    "value": "hmns-orgsm"
+                                },
+                                {
+                                    "key": "perfume_b",
+                                    "value": "jayrosse-noah"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Compare HMNS vs Mykonos",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/v1/compare?perfume_a=hmns-the-lightness&perfume_b=mykonos-aegean",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "compare"
+                            ],
+                            "query": [
+                                {
+                                    "key": "perfume_a",
+                                    "value": "hmns-the-lightness"
+                                },
+                                {
+                                    "key": "perfume_b",
+                                    "value": "mykonos-aegean"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
         }
     ]
 }

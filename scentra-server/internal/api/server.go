@@ -68,6 +68,9 @@ func (s *Server) SetupRoutes() {
 
 	// Recommendation endpoint
 	v1.Get("/recommendations", s.handleGetRecommendations)
+
+	// Comparison endpoint
+	v1.Get("/compare", s.handleCompare)
 }
 
 // Start runs the server on the configured port.

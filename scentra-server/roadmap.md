@@ -145,9 +145,9 @@ Mengekspos engine Scentra melalui API yang bersih dan konsisten.
 
 ## 1.4 Comparison API
 
-* [ ] `GET /compare`
-* [ ] Aroma comparison payload
-* [ ] SPL comparison payload
+* [x] `GET /compare`
+* [x] Aroma comparison payload
+* [x] SPL comparison payload
 
 ---
 
@@ -241,11 +241,3 @@ Menjadikan Scentra portfolio-grade dan mudah dipahami.
 * [ ] Completed roadmap checklist
 
 ---
-
-## ✅ Roadmap Status
-
-* Phase: **IMPLEMENTATION READY**
-* Current Focus: **EPIC 0.1 — Engine Foundation**
-
-> Tidak ada deliverable tambahan sebelum coding.
-> Semua risiko selanjutnya harus diselesaikan melalui **implementasi**, bukan dokumen.
